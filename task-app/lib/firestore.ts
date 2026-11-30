@@ -1,3 +1,4 @@
+import "server-only";
 import { GrpcStatus } from "@google-cloud/firestore";
 
 // Validates against Firestore's document ID rules.
