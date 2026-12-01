@@ -7,7 +7,7 @@ const createdTaskIds: string[] = [];
 async function createTestTask() {
   const task = await taskStore.create({
     title: "Route test task",
-    category: "personal",
+    categoryId: null,
     dueDate: null,
   });
   createdTaskIds.push(task.id);

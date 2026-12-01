@@ -1,3 +1,4 @@
+import { categoryStore } from "@/lib/categories/store";
 import { parseJsonBody } from "@/lib/http";
 import { createTaskInputSchema } from "@/lib/tasks/schemas";
 import { taskStore } from "@/lib/tasks/store";
@@ -14,6 +15,13 @@ export async function POST(request: Request) {
     "Invalid task input.",
   );
   if (!parsed.success) return parsed.response;
+
+  if (parsed.data.categoryId !== null) {
+    const category = await categoryStore.get(parsed.data.categoryId);
+    if (category === null) {
+      return Response.json({ error: "Category not found." }, { status: 400 });
+    }
+  }
 
   const task = await taskStore.create(parsed.data);
 

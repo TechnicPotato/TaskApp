@@ -30,12 +30,10 @@ export function AddTaskForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     const title = getFormString(formData, "title");
-    const category = getFormString(formData, "category");
     const dueDateValue = getFormString(formData, "dueDate");
     const dueDate = dueDateValue === "" ? null : dueDateValue;
     const payload = {
       title,
-      category,
       dueDate,
     };
 
@@ -79,13 +77,6 @@ export function AddTaskForm() {
         <input type="text" name="title" />
         {fieldErrors.title && (
           <span className="text-sm text-red-600">{fieldErrors.title}</span>
-        )}
-      </label>
-      <label className="flex flex-col gap-1">
-        Category:
-        <input type="text" name="category" />
-        {fieldErrors.category && (
-          <span className="text-sm text-red-600">{fieldErrors.category}</span>
         )}
       </label>
       <label className="flex flex-col gap-1">
