@@ -10,7 +10,7 @@ export function createInMemoryTaskStore(): TaskStore {
         id: randomUUID(),
         title: inputDetails.title,
         done: false,
-        category: inputDetails.category,
+        categoryId: inputDetails.categoryId,
         dueDate: inputDetails.dueDate,
         createdAt: new Date().toISOString(),
       };
