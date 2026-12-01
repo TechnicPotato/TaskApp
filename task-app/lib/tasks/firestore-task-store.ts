@@ -12,7 +12,7 @@ import { isValidDocumentId, isNotFoundError } from "../firestore";
 const taskDocumentSchema = z.object({
   title: z.string(),
   done: z.boolean(),
-  category: z.string(),
+  categoryId: z.string().nullable(),
   dueDate: z.string().nullable(),
   createdAt: z.instanceof(Timestamp),
 });
@@ -24,7 +24,7 @@ const taskConverter: FirestoreDataConverter<Task, TaskDocument> = {
     return {
       title: task.title,
       done: task.done,
-      category: task.category,
+      categoryId: task.categoryId,
       dueDate: task.dueDate,
       createdAt: Timestamp.fromDate(new Date(task.createdAt)),
     };
@@ -61,7 +61,7 @@ export function createFirestoreTaskStore(
         id: ref.id,
         title: inputDetails.title,
         done: false,
-        category: inputDetails.category,
+        categoryId: inputDetails.categoryId,
         dueDate: inputDetails.dueDate,
         createdAt: new Date().toISOString(),
       };

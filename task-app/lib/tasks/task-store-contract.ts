@@ -5,7 +5,7 @@ import type { TaskStore } from "./types";
 function makeInput(overrides: Partial<CreateTaskInput> = {}): CreateTaskInput {
   return {
     title: "Test task",
-    category: "personal",
+    categoryId: null,
     dueDate: null,
     ...overrides,
   };
@@ -19,12 +19,14 @@ export function describeTaskStoreContract(
     it("creates and stores a task", async () => {
       const store = await createStore();
 
-      const task = await store.create(makeInput({ dueDate: "2026-11-01" }));
+      const task = await store.create(
+        makeInput({ categoryId: "work-category-id", dueDate: "2026-11-01" }),
+      );
 
       expect(task).toMatchObject({
         title: "Test task",
         done: false,
-        category: "personal",
+        categoryId: "work-category-id",
         dueDate: "2026-11-01",
       });
       expect(task.id).toEqual(expect.any(String));
@@ -47,7 +49,7 @@ export function describeTaskStoreContract(
 
       const firstTask = await store.create(makeInput({ title: "First task" }));
       const secondTask = await store.create(
-        makeInput({ title: "Second task", category: "work" }),
+        makeInput({ title: "Second task", categoryId: "work-category-id" }),
       );
 
       expect(firstTask.id).not.toBe(secondTask.id);
@@ -171,7 +173,7 @@ export function describeTaskStoreContract(
       const store = await createStore();
       const firstTask = await store.create(makeInput({ title: "First task" }));
       const secondTask = await store.create(
-        makeInput({ title: "Second task", category: "work" }),
+        makeInput({ title: "Second task", categoryId: "work-category-id" }),
       );
 
       expect(await store.delete(firstTask.id)).toBe(true);

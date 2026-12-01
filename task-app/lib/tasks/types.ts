@@ -4,7 +4,7 @@ export type Task = {
   id: string;
   title: string;
   done: boolean;
-  category: string;
+  categoryId: string | null;
   // Calendar date, "YYYY-MM-DD"
   dueDate: string | null;
   // UTC ISO string.
