@@ -1,5 +1,7 @@
 "use client";
 
+import { UNCATEGORISED_LABEL } from "@/lib/categories/constants";
+import type { Category } from "@/lib/categories/types";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type SubmitEvent } from "react";
 
@@ -13,7 +15,11 @@ function getFormString(formData: FormData, name: string): string {
   return typeof value === "string" ? value : "";
 }
 
-export function AddTaskForm() {
+type AddTaskFormProps = {
+  categories: Category[];
+};
+
+export function AddTaskForm({ categories }: AddTaskFormProps) {
   const router = useRouter();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -30,10 +36,14 @@ export function AddTaskForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     const title = getFormString(formData, "title");
+    // The Uncategorised option has an empty value; the API expects null.
+    const categoryIdValue = getFormString(formData, "categoryId");
+    const categoryId = categoryIdValue === "" ? null : categoryIdValue;
     const dueDateValue = getFormString(formData, "dueDate");
     const dueDate = dueDateValue === "" ? null : dueDateValue;
     const payload = {
       title,
+      categoryId,
       dueDate,
     };
 
@@ -77,6 +87,20 @@ export function AddTaskForm() {
         <input type="text" name="title" />
         {fieldErrors.title && (
           <span className="text-sm text-red-600">{fieldErrors.title}</span>
+        )}
+      </label>
+      <label className="flex flex-col gap-1">
+        Category:
+        <select name="categoryId" defaultValue="">
+          <option value="">{UNCATEGORISED_LABEL}</option>
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+        {fieldErrors.categoryId && (
+          <span className="text-sm text-red-600">{fieldErrors.categoryId}</span>
         )}
       </label>
       <label className="flex flex-col gap-1">

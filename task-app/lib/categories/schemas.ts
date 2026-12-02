@@ -1,7 +1,5 @@
 import { z } from "zod";
-
-// Label for tasks with no category. It's not a real category, so no category may use this name.
-export const UNCATEGORISED_LABEL = "Uncategorised";
+import { UNCATEGORISED_LABEL } from "./constants";
 
 // The form used to compare names, so "Work", " work " and "WORK" count as the same.
 // Keep this the only place that decides how names are compared: both stores use it.
