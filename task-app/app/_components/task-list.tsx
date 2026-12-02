@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { UNCATEGORISED_LABEL } from "@/lib/categories/schemas";
+import { UNCATEGORISED_LABEL } from "@/lib/categories/constants";
 import { categoryStore } from "@/lib/categories/store";
 import { taskStore } from "@/lib/tasks/store";
 import { TaskItem } from "./task-item";
